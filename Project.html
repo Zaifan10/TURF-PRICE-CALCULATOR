@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Turf Cost Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .calculator {
+      background-color: #ffffff;
+      padding: 20px 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 300px;
+    }
+
+    .calculator h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .calculator label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .calculator input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .calculator button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .calculator button:hover {
+      background-color: #218838;
+    }
+
+    .result {
+      margin-top: 15px;
+      background-color: #e0f8e0;
+      padding: 10px;
+      border-radius: 4px;
+      display: none;
+    }
+
+    /* 🔻 Remove spinners from number input fields */
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <h2>Turf Cost Calculator</h2>
+    <label for="price">Price per Hour (₹):</label>
+    <input type="number" id="price" step="0.01" required>
+
+    <label for="hours">Hours Played:</label>
+    <input type="number" id="hours" step="0.1" required>
+
+    <label for="members">Number of Members:</label>
+    <input type="number" id="members" required>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="resultBox"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      const price = parseFloat(document.getElementById('price').value);
+      const hours = parseFloat(document.getElementById('hours').value);
+      const members = parseInt(document.getElementById('members').value);
+      const resultBox = document.getElementById('resultBox');
+
+      if (isNaN(price) || isNaN(hours) || isNaN(members) || members <= 0) {
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = "<strong>Please enter valid input values.</strong>";
+        return;
+      }
+
+      const totalCost = price * hours;
+      const costPerMember = totalCost / members;
+
+      resultBox.style.display = 'block';
+      resultBox.innerHTML = `
+        <strong>Total Cost:</strong> ₹${totalCost.toFixed(2)}<br>
+        <strong>Each Member Pays:</strong> ₹${costPerMember.toFixed(2)}
+      `;
+    }
+  </script>
+
+</body>
+</html>
